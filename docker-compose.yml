@@ -1,0 +1,14 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: gridatlas
+      POSTGRES_PASSWORD: gridatlas
+      POSTGRES_DB: gridatlas
+    ports: ["5432:5432"]
+  api:
+    build: .
+    environment:
+      GRIDATLAS_DSN: host=db dbname=gridatlas user=gridatlas password=gridatlas
+    ports: ["8000:8000"]
+    depends_on: [db]
